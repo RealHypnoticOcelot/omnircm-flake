@@ -31,9 +31,11 @@ buildDotnetModule (finalAttrs: {
   installPhase = ''
     runHook preInstall
     runHook dotnetInstallPhase
-    mkdir -p $out/lib/udev/rules.d
-    cp ${./70-switch.rules} $out/lib/udev/rules.d/
     runHook postInstall
+  '';
+
+  postInstall = ''
+    install -Dm644 ${./70-switch.rules} $out/lib/udev/rules.d/70-switch.rules
   '';
 
   desktopItems = [
@@ -46,7 +48,7 @@ buildDotnetModule (finalAttrs: {
   ];
 
   meta = {
-    description = "A payload injector for the Nintendo Switch that aims to cover all user platforms.";
+    description = "Payload injector for the Nintendo Switch that aims to cover all user platforms.";
     homepage = "https://github.com/DefenderOfHyrule/OmniRCM/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3;
     platforms = [
