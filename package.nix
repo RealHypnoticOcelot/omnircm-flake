@@ -5,6 +5,7 @@
   copyDesktopItems,
   buildDotnetModule,
   dotnetCorePackages,
+  libusb1,
 }:
 
 buildDotnetModule (finalAttrs: {
@@ -25,6 +26,9 @@ buildDotnetModule (finalAttrs: {
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
   dotnet-runtime = dotnetCorePackages.runtime_10_0;
   nugetDeps = ./deps.json;
+  runtimeDeps = [
+    libusb1
+  ];
 
   executables = [ "OmniRCM" ];
 
