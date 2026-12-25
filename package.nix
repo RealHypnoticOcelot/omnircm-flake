@@ -32,6 +32,8 @@ buildDotnetModule (finalAttrs: {
 
   executables = [ "OmniRCM" ];
 
+  nativeBuildInputs = [ copyDesktopItems ];
+
   installPhase = ''
     runHook preInstall
     runHook dotnetInstallPhase
