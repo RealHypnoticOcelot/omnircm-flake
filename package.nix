@@ -50,6 +50,7 @@ buildDotnetModule (finalAttrs: {
       exec = "OmniRCM";
       desktopName = "OmniRCM";
       genericName = "A payload injector for the Nintendo Switch that aims to cover all user platforms.";
+      icon = "${finalAttrs.src}/Assets/icon.png"
     })
   ];
 
